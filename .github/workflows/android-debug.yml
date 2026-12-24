@@ -42,8 +42,11 @@ jobs:
       - name: Verify APK install and launch
         run: |
           set -euo pipefail
-          echo "no" | avdmanager create avd -n gbl-smoke -k "system-images;android-35;google_apis;x86_64" --force
-          avdmanager list avd | grep -q "Name: gbl-smoke"
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'no\n' | avdmanager create avd -n gbl-smoke -k "system-images;android-35;google_apis;x86_64" -p "$ANDROID_AVD_HOME/gbl-smoke.avd" --force
+          avdmanager list avd
+          test -f "$ANDROID_AVD_HOME/gbl-smoke.ini"
           test -x "$ANDROID_HOME/emulator/emulator"
           export PATH="$ANDROID_HOME/emulator:$PATH"
           emulator -avd gbl-smoke -no-window -no-audio -gpu swiftshader_indirect > /tmp/gbl-emulator.log 2>&1 &
