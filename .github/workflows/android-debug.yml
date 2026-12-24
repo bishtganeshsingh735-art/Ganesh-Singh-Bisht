@@ -49,6 +49,8 @@ jobs:
           test -f "$ANDROID_AVD_HOME/gbl-smoke.ini"
           test -x "$ANDROID_HOME/emulator/emulator"
           export PATH="$ANDROID_HOME/emulator:$PATH"
+          sudo chown "$(id -un)":kvm /dev/kvm
+          test -r /dev/kvm && test -w /dev/kvm
           emulator -avd gbl-smoke -no-window -no-audio -gpu swiftshader_indirect > /tmp/gbl-emulator.log 2>&1 &
           if ! timeout 300s adb wait-for-device; then
             cat /tmp/gbl-emulator.log
