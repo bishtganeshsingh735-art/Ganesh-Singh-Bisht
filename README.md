@@ -8,7 +8,7 @@ Official Android app for GBL Ganesh Singh Bisht—Kumauni Pahadi folk music, bha
 
 Open this directory in Android Studio with JDK 17 and Android SDK 35 installed, or run `gradle :app:assembleDebug` with Gradle 8.9 or newer.
 
-The GitHub Actions workflow at `.github/workflows/android-debug.yml` installs JDK 17, Android SDK 35, and Gradle 8.9 on a hosted Ubuntu runner. It builds and uploads `app-debug.apk` for pushes, pull requests, or a manual workflow dispatch. The workflow must be pushed to a GitHub repository and complete successfully before an APK is available.
+The GitHub Actions workflow at `.github/workflows/android-debug.yml` installs JDK 17, Android SDK 35, and Gradle 8.9 on a hosted Ubuntu runner. It builds on pushes, pull requests, and manual dispatches, but uploads `app-debug.apk` only for `main` pushes or manual runs on `main`; pull-request builds do not publish installable artifacts. The workflow pins third-party actions to immutable commit SHAs.
 
 ## Add verified releases
 
