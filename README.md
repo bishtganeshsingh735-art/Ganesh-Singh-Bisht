@@ -1,5 +1,7 @@
 # GBL Pahadi Music
 
+Project repository: https://github.com/bishtganeshsingh735-art/Ganesh-Singh-Bisht
+
 Official Android app for GBL Ganesh Singh Bisht—Kumauni Pahadi folk music, bhakti songs, music videos, and streaming links. It presents an artist profile, music/video sections, and outbound links to YouTube, Spotify, JioSaavn, Apple Music, and Amazon Music. Links open with Android's `ACTION_VIEW`; configured release URLs open the specific original streaming page. There is no purchasing flow.
 
 ## Build
