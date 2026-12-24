@@ -21,7 +21,7 @@ data class MusicVideo(
 
 object ArtistCatalog {
     const val artistName = "GBL Ganesh Singh Bisht"
-    const val youtubeChannelUrl: String? = null
+    val youtubeChannelUrl: String? = null
 
     val platforms = listOf(
         MusicPlatform("YouTube", { query ->
