@@ -44,6 +44,8 @@ jobs:
           set -euo pipefail
           echo "no" | avdmanager create avd -n gbl-smoke -k "system-images;android-35;google_apis;x86_64" --force
           avdmanager list avd | grep -q "Name: gbl-smoke"
+          test -x "$ANDROID_HOME/emulator/emulator"
+          export PATH="$ANDROID_HOME/emulator:$PATH"
           emulator -avd gbl-smoke -no-window -no-audio -gpu swiftshader_indirect > /tmp/gbl-emulator.log 2>&1 &
           if ! timeout 300s adb wait-for-device; then
             cat /tmp/gbl-emulator.log
