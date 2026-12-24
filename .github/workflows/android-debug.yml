@@ -41,10 +41,18 @@ jobs:
 
       - name: Verify APK install and launch
         run: |
-          echo "no" | avdmanager create avd -n gbl-smoke -k "system-images;android-35;google_apis;x86_64" -d pixel_2 --force
+          set -euo pipefail
+          echo "no" | avdmanager create avd -n gbl-smoke -k "system-images;android-35;google_apis;x86_64" --force
+          avdmanager list avd | grep -q "Name: gbl-smoke"
           emulator -avd gbl-smoke -no-window -no-audio -gpu swiftshader_indirect > /tmp/gbl-emulator.log 2>&1 &
-          timeout 300s adb wait-for-device
-          timeout 300s bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = "1" ]; do sleep 5; done'
+          if ! timeout 300s adb wait-for-device; then
+            cat /tmp/gbl-emulator.log
+            exit 1
+          fi
+          if ! timeout 300s bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = "1" ]; do sleep 5; done'; then
+            cat /tmp/gbl-emulator.log
+            exit 1
+          fi
           adb logcat -c
           adb install -r app/build/outputs/apk/debug/app-debug.apk
           adb shell pm path com.gblpahadimusic
