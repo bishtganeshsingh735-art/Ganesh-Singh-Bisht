@@ -41,12 +41,15 @@ jobs:
 
       - name: Verify APK install and launch
         run: |
-          echo "no" | avdmanager create avd --force --name gbl-smoke --package "system-images;android-35;google_apis;x86_64" --device "pixel_2"
-          emulator -avd gbl-smoke -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > /tmp/gbl-emulator.log 2>&1 &
-          adb wait-for-device
-          timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = "1" ]; do sleep 5; done'
-          adb install app/build/outputs/apk/debug/app-debug.apk
-          adb shell am start -W -n com.gblpahadimusic/.MainActivity
+          echo "no" | avdmanager create avd -n gbl-smoke -k "system-images;android-35;google_apis;x86_64" -d pixel_2 --force
+          emulator -avd gbl-smoke -no-window -no-audio -gpu swiftshader_indirect > /tmp/gbl-emulator.log 2>&1 &
+          timeout 300s adb wait-for-device
+          timeout 300s bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = "1" ]; do sleep 5; done'
+          adb logcat -c
+          adb install -r app/build/outputs/apk/debug/app-debug.apk
+          adb shell pm path com.gblpahadimusic
+          adb shell am start -W -n com.gblpahadimusic/.MainActivity | tee /tmp/gbl-launch.txt
+          grep -q '^Status: ok' /tmp/gbl-launch.txt
           sleep 5
           adb shell pidof com.gblpahadimusic
           if adb logcat -d -s AndroidRuntime:E | grep -q "FATAL EXCEPTION"; then
